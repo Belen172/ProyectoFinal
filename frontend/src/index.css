@@ -11,3 +11,65 @@ body {
   color: rgba(255, 255, 255, 0.65) !important;
   opacity: 1;
 }
+.dialogo-imagen-bici {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: none;
+  background: transparent;
+  overflow: auto;
+}
+
+.dialogo-imagen-bici[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialogo-imagen-bici::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.dialogo-imagen-bici-contenido {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dialogo-imagen-bici-foto {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.dialogo-imagen-bici-cerrar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.dialogo-imagen-bici-cerrar:focus-visible {
+  outline: 3px solid #ffde64;
+  outline-offset: 3px;
+}

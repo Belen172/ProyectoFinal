@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '../api';
 import logoTaller from '../assets/logo.png';
 import ChalkboardLayout from '../components/ChalkboardLayout';
@@ -18,12 +18,20 @@ export default function BicicletasUsadas() {
   const [guardando, setGuardando] = useState(false);
   const [mostrarForm, setMostrarForm] = useState(false);
 
-  // Si es null, estamos creando una bicicleta.
-  // Si tiene un ID, estamos editando esa bicicleta.
+  // null: crear. Con ID: editar esa bicicleta.
   const [bicicletaEditandoId, setBicicletaEditandoId] = useState(null);
+
+  // Imagen ampliada
+  const [imagenAmpliada, setImagenAmpliada] = useState(null);
+  const dialogoImagenRef = useRef(null);
 
   const API_URL =
     import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+  const obtenerUrlImagen = (imagenUrl) =>
+    imagenUrl.startsWith('https://')
+      ? imagenUrl
+      : `${API_URL}${imagenUrl}`;
 
   // Usuario guardado al iniciar sesión
   let usuarioActual = null;
@@ -36,7 +44,7 @@ export default function BicicletasUsadas() {
     usuarioActual = null;
   }
 
-  // Control de visibilidad. El backend también valida los permisos.
+  // El backend también valida los permisos.
   const puedeAdministrar =
     Boolean(localStorage.getItem('access_token')) &&
     usuarioActual?.rol === 'ADMIN';
@@ -44,6 +52,32 @@ export default function BicicletasUsadas() {
   useEffect(() => {
     cargarBicicletas();
   }, []);
+
+  // Abrir la ventana y bloquear el scroll del fondo.
+  useEffect(() => {
+    if (!imagenAmpliada) return;
+
+    const dialogo = dialogoImagenRef.current;
+
+    if (!dialogo) return;
+
+    const overflowAnterior = document.body.style.overflow;
+
+    if (!dialogo.open) {
+      dialogo.showModal();
+    }
+
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = overflowAnterior;
+    };
+  }, [imagenAmpliada]);
+
+  const cerrarImagen = () => {
+    dialogoImagenRef.current?.close();
+    setImagenAmpliada(null);
+  };
 
   const cargarBicicletas = async () => {
     try {
@@ -123,7 +157,7 @@ export default function BicicletasUsadas() {
 
     try {
       if (bicicletaEditandoId !== null) {
-        // Editar los datos conservando la foto y disponibilidad.
+        // Editar conservando la foto y disponibilidad.
         await api.put(
           `/bicicletas-usadas/${bicicletaEditandoId}`,
           {
@@ -191,8 +225,6 @@ export default function BicicletasUsadas() {
     try {
       await api.delete(`/bicicletas-usadas/${id}`);
 
-      // Si eliminamos la bicicleta que estábamos editando,
-      // cerramos el formulario.
       if (bicicletaEditandoId === id) {
         cancelarFormulario();
       }
@@ -484,19 +516,37 @@ export default function BicicletasUsadas() {
                     }}
                   >
                     {bici.imagenUrl && (
-                      <img
-                      src={
-                        bici.imagenUrl.startsWith('https://')
-                          ? bici.imagenUrl
-                          : `${API_URL}${bici.imagenUrl}`
-                      }
-                        className="card-img-top"
-                        alt={bici.modelo}
+                      <button
+                        type="button"
+                        aria-label={`Ampliar foto de ${bici.marca} ${bici.modelo}`}
+                        onClick={() =>
+                          setImagenAmpliada({
+                            url: obtenerUrlImagen(bici.imagenUrl),
+                            descripcion: `${bici.marca} ${bici.modelo}`,
+                          })
+                        }
                         style={{
-                          height: '180px',
-                          objectFit: 'cover',
+                          display: 'block',
+                          width: '100%',
+                          padding: 0,
+                          border: 'none',
+                          background: 'transparent',
+                          borderRadius: '10px 10px 0 0',
+                          cursor: 'zoom-in',
                         }}
-                      />
+                      >
+                        <img
+                          src={obtenerUrlImagen(bici.imagenUrl)}
+                          className="card-img-top"
+                          alt={`${bici.marca} ${bici.modelo}`}
+                          style={{
+                            width: '100%',
+                            height: 'auto',
+                            display: 'block',
+                            borderRadius: '10px 10px 0 0',
+                          }}
+                        />
+                      </button>
                     )}
 
                     <div
@@ -622,6 +672,41 @@ export default function BicicletasUsadas() {
           </span>
         </div>
       </div>
+
+      {/* Ventana de imagen ampliada para todos los visitantes */}
+      <dialog
+        ref={dialogoImagenRef}
+        className="dialogo-imagen-bici"
+        aria-label={
+          imagenAmpliada?.descripcion || 'Imagen ampliada'
+        }
+        onClose={() => setImagenAmpliada(null)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            cerrarImagen();
+          }
+        }}
+      >
+        {imagenAmpliada && (
+          <div className="dialogo-imagen-bici-contenido">
+            <button
+              type="button"
+              autoFocus
+              onClick={cerrarImagen}
+              aria-label="Cerrar imagen ampliada"
+              className="dialogo-imagen-bici-cerrar"
+            >
+              ✕
+            </button>
+
+            <img
+              src={imagenAmpliada.url}
+              alt={imagenAmpliada.descripcion}
+              className="dialogo-imagen-bici-foto"
+            />
+          </div>
+        )}
+      </dialog>
     </ChalkboardLayout>
   );
 }
