@@ -1,21 +1,108 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
+
     <link rel="icon" href="/icono.ico" />
-    <!-- Y por compatibilidad para navegadores viejos -->
     <link rel="shortcut icon" href="/icono.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Evita que el navegador intente traducir el sitio -->
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Proyecto Bike | Taller de bicicletas en Rafaela</title>
+
+    <meta
+      name="description"
+      content="Proyecto Bike, taller de bicicletas en Rafaela, Santa Fe. Consultá el estado de tu reparación y el catálogo de bicicletas usadas. Encontranos en J. Larrea 1652."
+    />
+
+    <!-- Evita la traducción automática -->
     <meta name="google" content="notranslate" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Información para compartir el enlace -->
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Proyecto Bike" />
+    <meta
+      property="og:title"
+      content="Proyecto Bike | Taller de bicicletas en Rafaela"
+    />
+    <meta
+      property="og:description"
+      content="Taller de bicicletas en Rafaela. Consultá tu reparación y descubrí el catálogo de bicicletas usadas."
+    />
+
+    <!-- Tipografías -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Oswald:wght@300;400;700&family=Rubik+Dirt&family=Rubik+One&display=swap"
       rel="stylesheet"
     />
-    <title>Proyecto Bike</title>
+
+    <!-- Datos del negocio -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.proyectobike.com.ar/#negocio",
+        "name": "Proyecto Bike Rafaela",
+        "url": "https://www.proyectobike.com.ar/",
+        "telephone": "+54 9 3492 217348",
+        "description": "Taller de reparación y mantenimiento de bicicletas en Rafaela, Santa Fe, con consulta de reparaciones y catálogo de bicicletas usadas.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "J. Larrea 1652",
+          "addressLocality": "Rafaela",
+          "addressRegion": "Santa Fe",
+          "postalCode": "S2300",
+          "addressCountry": "AR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "16:00",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:30",
+            "closes": "12:30"
+          }
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
