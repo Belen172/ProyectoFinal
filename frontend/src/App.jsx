@@ -5,6 +5,7 @@ import PanelDueno from './pages/PanelDueno';
 import PanelCliente from './pages/PanelCliente';
 import ProtectedRoute from './components/ProtectedRoute';
 import BicicletasUsadas from './pages/BicicletasUsadas';
+import Seo from './components/Seo';
 
 function AppContent() {
   const location = useLocation();
@@ -78,6 +79,7 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
+      <Seo />
       <AppContent />
     </BrowserRouter>
   );
